@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Моя Галерея</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <h1>Привіт, {{user}}!</h1>
+        
+        <nav>
+            <a href="/add">Додати фото</a>
+            <a href="/logout" style="color: red; margin-left: 15px;">Вийти</a>
+        </nav>
+    </header>
+
+    <main class="grid">
+        {{#photos}}
+        <div class="card">
+            <img src="{{image}}">
+            <h3>{{title}}</h3>
+            <br><a href="/delete/{{_id}}">Видалити</a>
+        </div>
+        {{/photos}}
+        
+        {{^hasPhotos}}
+            <p>У вас поки немає фото.</p>
+        {{/hasPhotos}}
+    </main>
+</body>
+</html>
